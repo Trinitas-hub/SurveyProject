@@ -1,0 +1,59 @@
+﻿import os
+import csv
+import certifi
+from pymongo import MongoClient
+
+class User:
+    def __init__(self, age, gender, income, expenses, total_expenses, created_at):
+        self.age = age
+        self.gender = gender
+        self.income = income
+        self.expenses = expenses
+        self.total_expenses = total_expenses
+        self.created_at = created_at
+
+def get_collection():
+    uri = os.getenv("MONGO_URI")
+    db_name = os.getenv("MONGO_DB", "survey_db")
+    coll_name = os.getenv("MONGO_COLLECTION", "responses")
+    client = MongoClient(uri, tls=True, tlsCAFile=certifi.where())
+    return client[db_name][coll_name]
+
+def export_csv(out_file="survey_data.csv"):
+    col = get_collection()
+    docs = col.find()
+
+    categories = ["utilities", "entertainment", "school_fees", "shopping", "healthcare"]
+
+    with open(out_file, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["age","gender","income", *categories, "total_expenses","created_at"])
+
+        for d in docs:
+            expenses = d.get("expenses", {})
+            user = User(
+                d.get("age"),
+                d.get("gender"),
+                d.get("income"),
+                expenses,
+                d.get("total_expenses", 0),
+                d.get("created_at")
+            )
+
+            writer.writerow([
+                user.age,
+                user.gender,
+                user.income,
+                expenses.get("utilities",0),
+                expenses.get("entertainment",0),
+                expenses.get("school_fees",0),
+                expenses.get("shopping",0),
+                expenses.get("healthcare",0),
+                user.total_expenses,
+                user.created_at
+            ])
+
+    print(f"CSV exported: {out_file}")
+
+if __name__ == "__main__":
+    export_csv()

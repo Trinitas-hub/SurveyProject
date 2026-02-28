@@ -1,0 +1,108 @@
+&nbsp;Final Project — Survey Tool (Flask + MongoDB + Analysis) of Healthcare Application 
+
+
+
+&nbsp;Overview
+
+This project is a survey tool for collection of participant's data (Age, Gender, Total Income, and category-based expenses) for a healthcare product launch analysis. This knowledge will help us figure out how a health product got released.
+
+
+
+
+
+This project includes:
+
+\- A Flask web app to collect survey data
+
+\- MongoDB Atlas storage
+
+\- A Python class (`User`) and script to export stored data to CSV
+
+\- A Jupyter notebook for analysis and visualization
+
+\- Exported chart images for PowerPoint use
+
+
+
+&nbsp;Tech Stack
+
+\- Python 3.11
+
+\- Flask
+
+\- MongoDB Atlas (pymongo)
+
+\- pandas, matplotlib
+
+\- Jupyter Notebook
+
+
+
+&nbsp;Project Files
+
+\- `app.py` — Flask web application (survey form + MongoDB insert)
+
+\- `templates/index.html` — survey form UI
+
+\- `export\_to\_csv.py` — exports MongoDB data to `survey\_data.csv` using a `User` class
+
+\- `survey\_data.csv` — exported dataset for analysis
+
+\- `analysis.ipynb` — notebook analysis + visualizations
+
+\- `ages\_highest\_income.png` — chart export (for PowerPoint)
+
+\- `gender\_spending\_categories.png` — chart export (for PowerPoint)
+
+
+
+&nbsp;How to Run (Windows)
+
+
+
+&nbsp;1) Open terminal and go to the project
+
+```bat
+
+cd %USERPROFILE%\\Desktop\\SurveyProject
+
+2)Activate the virtual environment by typing venv\\Scripts\\activate and press enter
+
+3)Install pip install flask pymongo dnspython certifi python-dotenv pandas matplotlib notebook
+
+4)Set MongoDB Atlas connection in powerShell
+
+5)Run the Flask app by typing in the code python app.py
+
+6)Open you browser and browse http://127.0.0.1:5000 and fill the survey
+
+7)Export database data to CSV by running the code python export\_to\_csv.py to create the code survey\_data.csv
+
+8)Run analysis in notebook by opening analysis.ipynb and run all cells to regenerate, ages\_highest\_income.png and gender\_spending\_categories.png
+
+
+
+The Output Files 
+
+Survey\_data.csv is the file that contains the exported dataset.
+
+\- Ages\_highest\_income.png — Their is a chart showing the age with the highest income
+
+\- "gender\_spending\_categories.png" is a chart that compares how much men
+
+&nbsp;and women spend on different things.
+
+
+
+High-Level AWS Deployment
+
+You can deploy the Flask app on AWS EC2 or Elastic Beanstalk by:-
+
+1)By Making an EC2 instance
+
+2\)Setting up Python and its dependencies
+
+3\)Setting up variables in the environment by using Gunicorn and Nginx to run the Flask app
+
+
+
